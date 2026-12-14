@@ -18943,6 +18943,19 @@ components:
           type: integer
           description: 'The port number.'
         proxy:
+          properties:
+            type:
+              description: 'The configured proxy type.'
+              type: string
+            status:
+              description: 'The current proxy status.'
+              type: string
+            redirect_enabled:
+              description: 'Whether the default proxy redirect is enabled.'
+              type: boolean
+            force_stop:
+              description: 'Whether the proxy is flagged as manually stopped.'
+              type: boolean
           type: object
           description: 'The proxy configuration.'
         proxy_type:

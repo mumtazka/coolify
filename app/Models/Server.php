@@ -114,7 +114,16 @@ use Symfony\Component\Yaml\Yaml;
         'ip' => ['type' => 'string', 'description' => 'The IP address.'],
         'user' => ['type' => 'string', 'description' => 'The user.'],
         'port' => ['type' => 'integer', 'description' => 'The port number.'],
-        'proxy' => ['type' => 'object', 'description' => 'The proxy configuration.'],
+        'proxy' => [
+            'type' => 'object',
+            'description' => 'The proxy configuration.',
+            'properties' => [
+                new OA\Property(property: 'type', type: 'string', description: 'The configured proxy type.'),
+                new OA\Property(property: 'status', type: 'string', description: 'The current proxy status.'),
+                new OA\Property(property: 'redirect_enabled', type: 'boolean', description: 'Whether the default proxy redirect is enabled.'),
+                new OA\Property(property: 'force_stop', type: 'boolean', description: 'Whether the proxy is flagged as manually stopped.'),
+            ],
+        ],
         'proxy_type' => ['type' => 'string', 'enum' => ['traefik', 'caddy', 'none'], 'description' => 'The proxy type.'],
         'high_disk_usage_notification_sent' => ['type' => 'boolean', 'description' => 'The flag to indicate if the high disk usage notification has been sent.'],
         'unreachable_notification_sent' => ['type' => 'boolean', 'description' => 'The flag to indicate if the unreachable notification has been sent.'],
